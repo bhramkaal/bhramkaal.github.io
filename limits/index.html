@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BHRAM</title>
+  <meta name="description" content="An honest list of what is missing, weak, or unproven in BHRAM today.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/story.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="BHRAM home">
+        <img src="../assets/mark.svg" alt="" width="30" height="30">
+        <span>BHRAM</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-desktop">
+          <li><a href="../how/index.html">How it works</a></li>
+          <li><a href="../get/index.html">Get BHRAM</a></li>
+          <li><a href="../network/index.html">Network</a></li>
+          <li><a href="../limits/index.html" aria-current="page">Limits</a></li>
+          <li><a href="../terms/index.html">Terms</a></li>
+        </ul>
+        <details class="nav-mobile">
+          <summary aria-label="Toggle navigation menu">Menu</summary>
+          <ul class="nav-mobile-panel">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../how/index.html">How it works</a></li>
+            <li><a href="../get/index.html">Get BHRAM</a></li>
+            <li><a href="../network/index.html">Network</a></li>
+            <li><a href="../limits/index.html" aria-current="page">Limits</a></li>
+            <li><a href="../terms/index.html">Terms</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">Full Disclosure</span>
+        <h1>Limits</h1>
+        <p class="lead">
+          What is missing, weak, or unproven today. If you find something that belongs here and is not listed, it should be.
+        </p>
+        <ul class="toc-bar" aria-label="Categories of limits">
+          <li><a href="#network-limits">The network</a></li>
+          <li><a href="#offline-limits">Payments without internet</a></li>
+          <li><a href="#web-wallet-limits">The web wallet</a></li>
+          <li><a href="#people-limits">People</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap page-body">
+      <section id="network-limits" class="chapter">
+        <div class="chapter-grid">
+          <div class="chapter-label">
+            <span class="chapter-num">01 &middot; The Network</span>
+            <h2>Protocol &amp; early-network limits</h2>
+            <p>Unreviewed code, test coins with no value, and unfinished folding.</p>
+          </div>
+          <div class="ledger-list">
+            <article class="ledger-item ledger-item--warn">
+              <h3>No value</h3>
+              <p>These are test coins. They cannot be bought or sold, carry no promise of price or profit, and the test network may be wiped or restarted from zero.</p>
+            </article>
+            <article class="ledger-item ledger-item--warn">
+              <h3>No outside review</h3>
+              <p>Nobody independent has checked the design or the code yet. The project&rsquo;s own tests can miss the project&rsquo;s own mistakes.</p>
+            </article>
+            <article class="ledger-item">
+              <h3>Few validators</h3>
+              <p>A new network starts with very few validators. While one person runs most of them, that person could stop the network. The Network page shows how many there are.</p>
+            </article>
+            <article class="ledger-item">
+              <h3>Public base ledger &amp; shielded pool rim</h3>
+              <p>Ordinary payments have public amounts, addresses, and times for good; if someone links a public address to you, they can see its whole history. Shielded payments are part of the software and hide sender, receiver, and amount inside the STARK pool, but moving coins into and out of the pool remains public so everyone can verify the supply.</p>
+            </article>
+            <article class="ledger-item">
+              <h3>Folding does not work yet</h3>
+              <p>The start page shows notes that fold their past into one small proof. That is the design. In this version every node keeps the whole history, and nobody has measured yet how fast folding is on a phone.</p>
+            </article>
+            <article id="quantum-limit" class="ledger-item">
+              <h3>Quantum safety is half the story</h3>
+              <p>The second signature, ML-DSA-87, is meant to survive quantum computers and covers who may spend coins. It is newer mathematics and could still turn out weaker than expected, which is why Ed25519 is required alongside it.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="offline-limits" class="chapter">
+        <div class="chapter-grid">
+          <div class="chapter-label">
+            <span class="chapter-num">02 &middot; Without Internet</span>
+            <h2>Payments without internet</h2>
+            <p>Part of the software, with strict economic and operational limits.</p>
+          </div>
+          <div class="ledger-list">
+            <article class="ledger-item ledger-item--warn">
+              <h3>A copy is possible</h3>
+              <p>Without a network, nobody can know in the moment whether the same note was handed to someone else. The locked bond makes copying expensive; it does not make copying impossible.</p>
+            </article>
+            <article class="ledger-item">
+              <h3>Many copies can pay off</h3>
+              <p>The payer locks three times the note with a security chip, five times without one. On paper the cheat breaks even at four copies with a chip, or six without one. Beyond that, only the security chip, small amounts, short lifetimes, and public wallet flags hold it back.</p>
+            </article>
+            <article class="ledger-item">
+              <h3>Never called private or final offline</h3>
+              <p>An offline note can be traced. It settles as final only after one side has been online and the six-hour window has passed.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="web-wallet-limits" class="chapter">
+        <div class="chapter-grid">
+          <div class="chapter-label">
+            <span class="chapter-num">03 &middot; Browser Wallet</span>
+            <h2>The web wallet</h2>
+            <p>Convenient for small amounts, never as safe as the desktop full node.</p>
+          </div>
+          <div class="ledger-list">
+            <article class="ledger-item">
+              <h3>You trust the page</h3>
+              <p>A web page is sent again each time you open it. Whoever controls the site could send a changed page that steals your words. Locking its own files after first use does not protect a first visit.</p>
+            </article>
+            <article class="ledger-item">
+              <h3>You trust the node</h3>
+              <p>The web wallet does not keep the full history itself. The node you choose can hide payments from you or show an old state. It cannot forge a payment, because the wallet checks validators&rsquo; signatures, and it cannot spend your coins, because it never gets your keys.</p>
+            </article>
+            <article class="ledger-item">
+              <h3>Your internet address shows</h3>
+              <p>The node you choose sees your IP address. A web page cannot route through Tor or Nym by itself, and it has no security chip, so it will not make payments without internet either.</p>
+            </article>
+            <article class="ledger-item">
+              <h3>Browsers forget</h3>
+              <p>A browser can delete saved data&mdash;Safari after about a week without a visit. Your 24 words are the wallet. A web page is not.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="people-limits" class="chapter">
+        <div class="chapter-grid">
+          <div class="chapter-label">
+            <span class="chapter-num">04 &middot; People</span>
+            <h2>Scams, fakes, and lost words</h2>
+            <p>The price of having no owner.</p>
+          </div>
+          <div class="ledger-list">
+            <article class="ledger-item ledger-item--warn">
+              <h3>No token elsewhere</h3>
+              <p><strong>There is no BHRAM token on any other chain</strong>&mdash;not on Ethereum, Solana, or any other network. There is nothing to buy. Anything sold under the name BHRAM is a fake.</p>
+            </article>
+            <article class="ledger-item">
+              <h3>There is no support team</h3>
+              <p>Nobody from BHRAM will write to you first. Anyone who asks for your 24 words or your password is stealing.</p>
+            </article>
+            <article class="ledger-item">
+              <h3>Lost words stay lost</h3>
+              <p>There is no reset, no back door, and no one to ask. That is the price of having no owner.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <p class="footer-notice">
+        <strong>Test network, not open yet.</strong> Coins will have no value. No outside review yet.
+        There is no BHRAM token on any other chain and nothing to buy.
+      </p>
+      <ul class="footer-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../how/index.html">How it works</a></li>
+        <li><a href="../get/index.html">Get BHRAM</a></li>
+        <li><a href="../network/index.html">Network</a></li>
+        <li><a href="../limits/index.html" aria-current="page">Limits</a></li>
+        <li><a href="../terms/index.html">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
