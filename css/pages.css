@@ -1,0 +1,368 @@
+/* ==========================================================================
+   BHRAM Interior Pages — How it works, Get BHRAM, Network, Limits, Terms
+   ========================================================================== */
+
+.page-head {
+  position: relative;
+  background:
+    radial-gradient(ellipse 65% 80% at 82% 20%, rgba(139, 34, 38, 0.12) 0%, transparent 65%),
+    var(--plate);
+}
+
+/* Table of contents bar for long protocol / limits pages */
+.toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
+  margin-top: var(--space-5);
+  list-style: none;
+}
+
+.toc-bar a {
+  display: inline-block;
+  padding: 0.42rem 0.85rem;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--soft);
+  background: rgba(216, 185, 129, 0.03);
+  transition: border-color 0.15s var(--ease), color 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+
+.toc-bar a:hover {
+  border-color: var(--gold);
+  color: var(--light);
+  background: rgba(216, 185, 129, 0.08);
+}
+
+/* Editorial chapter layout */
+.chapter {
+  padding-block: clamp(2.75rem, 5.5vw, 4.25rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.chapter:last-child {
+  border-bottom: 0;
+}
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  gap: clamp(1.75rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.chapter-label {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+}
+
+.chapter-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red-bright);
+  font-weight: 700;
+}
+
+.chapter-label h2 {
+  margin-top: 0.55rem;
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+}
+
+.chapter-label p {
+  margin-top: 0.75rem;
+  font-size: var(--text-sm);
+  color: var(--quiet);
+  max-width: 34ch;
+}
+
+.prose {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.prose p {
+  color: var(--soft);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  max-width: 66ch;
+}
+
+.prose strong {
+  color: var(--bone);
+  font-weight: 650;
+}
+
+.prose a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose a:hover {
+  color: var(--light);
+}
+
+/* Sub-cards inside chapters */
+.rule-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: 0.5rem;
+}
+
+.rule-card {
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--gold-line);
+  background: var(--plate);
+}
+
+.rule-card h3 {
+  font-size: var(--text-base);
+  color: var(--light);
+}
+
+.rule-card p {
+  margin-top: 0.45rem;
+  font-size: var(--text-sm);
+  color: var(--soft);
+  line-height: 1.58;
+}
+
+/* Key-value ledger rows (Limits, Supply, Checksums) */
+.ledger-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ledger-item {
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--gold-mid);
+  background: var(--plate);
+}
+
+.ledger-item--warn {
+  border-left-color: var(--red-bright);
+  background: linear-gradient(90deg, rgba(139, 34, 38, 0.08), var(--plate) 45%);
+}
+
+.ledger-item h3 {
+  font-size: var(--text-lg);
+  color: var(--bone);
+}
+
+.ledger-item p {
+  margin-top: 0.5rem;
+  font-size: var(--text-sm);
+  color: var(--soft);
+  line-height: 1.65;
+}
+
+/* Numbered steps (Get BHRAM) */
+.steps-list {
+  counter-reset: step;
+  list-style: none;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.steps-list li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 1.15rem;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--gold-line);
+  background: var(--plate);
+}
+
+.steps-list li::before {
+  content: "0" counter(step);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gold-line-strong);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--gold);
+  background: rgba(216, 185, 129, 0.05);
+}
+
+.steps-list h3 {
+  font-size: var(--text-base);
+  color: var(--light);
+}
+
+.steps-list p {
+  margin-top: 0.35rem;
+  font-size: var(--text-sm);
+  color: var(--soft);
+  line-height: 1.6;
+}
+
+/* Code blocks for checksums & CLI */
+.cmd-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.cmd-box {
+  padding: 1.2rem 1.3rem;
+  border: 1px solid var(--gold-line);
+  background: #080705;
+}
+
+.cmd-box h3 {
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.cmd-box code {
+  display: block;
+  margin-top: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--bone);
+  word-break: normal;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+/* Inline code */
+code.inline {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.12em 0.42em;
+  border: 1px solid var(--gold-line);
+  background: rgba(216, 185, 129, 0.06);
+  color: var(--light);
+  border-radius: var(--radius-sm);
+}
+
+/* Network Explorer Controls */
+.explorer-panel {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--gold-line);
+  background: var(--plate);
+}
+
+.explorer-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: flex-end;
+}
+
+.field-group {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.field-group label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.field-input {
+  height: 48px;
+  padding: 0 1rem;
+  border: 1px solid var(--gold-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--void);
+  color: var(--bone);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.field-input:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.metric-box {
+  padding: 1.35rem 1.4rem;
+  border: 1px solid var(--line);
+  background: var(--field);
+}
+
+.metric-label {
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.metric-value {
+  margin-top: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--light);
+}
+
+.metric-sub {
+  margin-top: 0.3rem;
+  font-size: var(--text-xs);
+  color: var(--quiet);
+}
+
+.status-banner {
+  margin-top: var(--space-5);
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--gold-line);
+  background: rgba(216, 185, 129, 0.04);
+  font-size: var(--text-sm);
+  color: var(--soft);
+}
+
+.status-banner--warn {
+  border-color: var(--red-line);
+  background: rgba(139, 34, 38, 0.1);
+  color: var(--bone);
+}
+
+.noscript-box {
+  margin-bottom: var(--space-6);
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--red-line);
+  background: rgba(139, 34, 38, 0.12);
+  color: var(--bone);
+  font-size: var(--text-base);
+}
+
+@media (max-width: 900px) {
+  .chapter-grid {
+    grid-template-columns: 1fr;
+  }
+  .chapter-label {
+    position: static;
+  }
+  .rule-cards,
+  .cmd-grid,
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}

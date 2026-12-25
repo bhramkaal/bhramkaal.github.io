@@ -1,0 +1,79 @@
+/* ==========================================================================
+   BHRAM Design System — Tokens
+   Palette derived directly from brand/coin.webp and the BHRAM desktop app:
+   obsidian void, aged gold metal lit from upper-left, deep enamel red, bone.
+   ========================================================================== */
+
+:root {
+  /* Core palette */
+  --void: #000000;
+  --plate: #070605;
+  --field: #0c0a08;
+  --raised: #110e0b;
+
+  --bone: #f2eee6;
+  --soft: #c8c1b4;
+  --quiet: #a39b8e;
+  --muted: #6c655a;
+
+  --light: #f6e6c2;
+  --gold: #d8b981;
+  --gold-mid: #a98a5c;
+  --gold-shade: #7a664c;
+  --gold-deep: #3a2f24;
+
+  --red: #8b2226;
+  --red-bright: #a82b30;
+  --red-dark: #4f1316;
+  --ember: #d8653a;
+  --bad: #ee8f86;
+
+  /* Hairlines & borders */
+  --line: rgba(242, 238, 230, 0.11);
+  --line-strong: rgba(242, 238, 230, 0.24);
+  --gold-line: rgba(216, 185, 129, 0.22);
+  --gold-line-strong: rgba(216, 185, 129, 0.45);
+  --red-line: rgba(139, 34, 38, 0.55);
+
+  /* Typography */
+  --font-sans: "Mona Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --wide: 125%;
+  --semi-wide: 112%;
+
+  /* Type scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: clamp(1.5rem, 2.2vw, 2rem);
+  --text-3xl: clamp(2rem, 3.2vw, 3rem);
+  --text-hero: clamp(2.35rem, 4.5vw, 4.35rem);
+
+  /* Layout & spacing */
+  --container: 1380px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --header-h: 72px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  /* Radii — crisp banknote geometry */
+  --radius-sm: 2px;
+  --radius: 4px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-slow: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
+}
