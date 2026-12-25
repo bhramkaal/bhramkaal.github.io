@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BHRAM</title>
+  <meta name="description" content="Wallet and full node downloads for Windows, macOS, Linux, Android, and iPhone. Opens with the network.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/story.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="BHRAM home">
+        <img src="../assets/mark.svg" alt="" width="30" height="30">
+        <span>BHRAM</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-desktop">
+          <li><a href="../how/index.html">How it works</a></li>
+          <li><a href="../get/index.html" aria-current="page">Get BHRAM</a></li>
+          <li><a href="../network/index.html">Network</a></li>
+          <li><a href="../limits/index.html">Limits</a></li>
+          <li><a href="../terms/index.html">Terms</a></li>
+        </ul>
+        <details class="nav-mobile">
+          <summary aria-label="Toggle navigation menu">Menu</summary>
+          <ul class="nav-mobile-panel">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../how/index.html">How it works</a></li>
+            <li><a href="../get/index.html" aria-current="page">Get BHRAM</a></li>
+            <li><a href="../network/index.html">Network</a></li>
+            <li><a href="../limits/index.html">Limits</a></li>
+            <li><a href="../terms/index.html">Terms</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">Downloads &amp; Node Setup</span>
+        <h1>Get BHRAM</h1>
+        <p class="lead">
+          One program holds the wallet and a full node. It checks the whole history on your own computer and does not ask any website whether a payment is real.
+        </p>
+        <p class="story-note">
+          <strong>No version has been released yet.</strong> All downloads below stay switched off until the test network opens.
+        </p>
+      </div>
+    </section>
+
+    <div class="wrap page-body">
+      <section aria-labelledby="platforms-heading">
+        <span class="eyebrow">Five Platforms</span>
+        <h2 id="platforms-heading" style="margin-top: 0.75rem; font-size: var(--text-2xl);">Desktop &amp; mobile apps</h2>
+
+        <div class="platform-grid">
+          <article class="engraved-card platform-card">
+            <div>
+              <h3>Windows</h3>
+              <p class="platform-meta">Windows 10 and 11, 64-bit &middot; Wallet + full node + CLI</p>
+            </div>
+            <div>
+              <button class="btn" type="button" disabled aria-disabled="true" style="width: 100%;">Download for Windows</button>
+              <p class="opens-line">Opens with the network</p>
+            </div>
+          </article>
+
+          <article class="engraved-card platform-card">
+            <div>
+              <h3>macOS</h3>
+              <p class="platform-meta">Disk image (.dmg) &middot; Wallet + full node + CLI</p>
+            </div>
+            <div>
+              <button class="btn" type="button" disabled aria-disabled="true" style="width: 100%;">Download for macOS</button>
+              <p class="opens-line">Opens with the network</p>
+            </div>
+          </article>
+
+          <article class="engraved-card platform-card">
+            <div>
+              <h3>Linux</h3>
+              <p class="platform-meta">AppImage and .deb &middot; Wallet + full node + CLI</p>
+            </div>
+            <div>
+              <button class="btn" type="button" disabled aria-disabled="true" style="width: 100%;">Download for Linux</button>
+              <p class="opens-line">Opens with the network</p>
+            </div>
+          </article>
+
+          <article class="engraved-card platform-card">
+            <div>
+              <h3>Android</h3>
+              <p class="platform-meta">Native mobile app &middot; Offline &amp; shielded wallet</p>
+            </div>
+            <div>
+              <button class="btn" type="button" disabled aria-disabled="true" style="width: 100%;">Download for Android</button>
+              <p class="opens-line">Opens with the network</p>
+            </div>
+          </article>
+
+          <article class="engraved-card platform-card">
+            <div>
+              <h3>iPhone</h3>
+              <p class="platform-meta">iOS app &middot; Offline &amp; shielded wallet</p>
+            </div>
+            <div>
+              <button class="btn" type="button" disabled aria-disabled="true" style="width: 100%;">Download for iPhone</button>
+              <p class="opens-line">Opens with the network</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="engraved-rule" aria-hidden="true"><span class="engraved-rule-diamond"></span></div>
+
+      <section class="chapter" style="padding-top: 0;">
+        <div class="chapter-grid">
+          <div class="chapter-label">
+            <span class="chapter-num">01 &middot; Verification</span>
+            <h2>Check what you downloaded</h2>
+            <p>Verify the SHA-256 checksum before opening any release file.</p>
+          </div>
+          <div class="prose">
+            <p>
+              Every release file will be listed with its SHA-256 checksum. Work out the checksum of your copy and compare it with the listed checksum. If they differ, delete the file.
+            </p>
+            <div class="cmd-grid">
+              <div class="cmd-box">
+                <h3>Windows (PowerShell)</h3>
+                <code>Get-FileHash .\the-file.exe</code>
+              </div>
+              <div class="cmd-box">
+                <h3>macOS (Terminal)</h3>
+                <code>shasum -a 256 the-file.dmg</code>
+              </div>
+              <div class="cmd-box">
+                <h3>Linux</h3>
+                <code>sha256sum the-file.AppImage</code>
+              </div>
+            </div>
+            <p>
+              A checksum shows that your copy matches the one listed here. It does not prove that this page is honest. The address of the public source code will be listed here with the first release.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <div class="chapter-grid">
+          <div class="chapter-label">
+            <span class="chapter-num">02 &middot; Participate</span>
+            <h2>Help run the network</h2>
+            <p>No permission and no fixed address required.</p>
+          </div>
+          <ol class="steps-list">
+            <li>
+              <div>
+                <h3>Install and sync</h3>
+                <p>Install the app and open it. It looks for other computers, copies the history from them, and checks every block itself.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Leave it on</h3>
+                <p>While it runs, it passes payments and blocks to others. You need no permission and no fixed internet address.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Stake, if you want to</h3>
+                <p>Staked coins are locked. Once per epoch your node proves it still has the stored history and earns a share of the 20% staker reward.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Become a validator</h3>
+                <p>If you can stay reliably online, lock a bond and sign votes. Signing two conflicting records for the same place forfeits your bond.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <div class="chapter-grid">
+          <div class="chapter-label">
+            <span class="chapter-num">03 &middot; Server &amp; Phone</span>
+            <h2>On a server or a phone</h2>
+            <p>Command-line node and mobile home-screen guidance.</p>
+          </div>
+          <div class="prose">
+            <p>
+              <strong>On a server:</strong> The desktop download contains a command-line program called <code class="inline">bhram</code>. Start with <code class="inline">bhram --help</code>. A node answers questions on <code class="inline">127.0.0.1:8645</code>&mdash;only for its own computer unless you open it up. If you allow this website in its settings, the <a href="../network/index.html">Network page</a> and the web wallet can query your own node directly.
+            </p>
+            <p>
+              <strong>On a phone before the native app opens:</strong> Until the Android and iPhone apps open with the network, you can add the web wallet to your home screen: on Android choose <strong>Install app</strong> in the browser menu; on iPhone choose <strong>Share</strong>, then <strong>Add to Home Screen</strong>. All <a href="../limits/index.html#web-wallet-limits">limits of a web wallet</a> still apply.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <p class="footer-notice">
+        <strong>Test network, not open yet.</strong> Coins will have no value. No outside review yet.
+        There is no BHRAM token on any other chain and nothing to buy.
+      </p>
+      <ul class="footer-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../how/index.html">How it works</a></li>
+        <li><a href="../get/index.html" aria-current="page">Get BHRAM</a></li>
+        <li><a href="../network/index.html">Network</a></li>
+        <li><a href="../limits/index.html">Limits</a></li>
+        <li><a href="../terms/index.html">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
