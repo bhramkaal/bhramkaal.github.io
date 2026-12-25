@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BHRAM</title>
+  <meta name="description" content="Query a BHRAM node you choose for validator count, supply, blocks, payments, and addresses.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/story.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="BHRAM home">
+        <img src="../assets/mark.svg" alt="" width="30" height="30">
+        <span>BHRAM</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-desktop">
+          <li><a href="../how/index.html">How it works</a></li>
+          <li><a href="../get/index.html">Get BHRAM</a></li>
+          <li><a href="../network/index.html" aria-current="page">Network</a></li>
+          <li><a href="../limits/index.html">Limits</a></li>
+          <li><a href="../terms/index.html">Terms</a></li>
+        </ul>
+        <details class="nav-mobile">
+          <summary aria-label="Toggle navigation menu">Menu</summary>
+          <ul class="nav-mobile-panel">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../how/index.html">How it works</a></li>
+            <li><a href="../get/index.html">Get BHRAM</a></li>
+            <li><a href="../network/index.html" aria-current="page">Network</a></li>
+            <li><a href="../limits/index.html">Limits</a></li>
+            <li><a href="../terms/index.html">Terms</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">Explorer &amp; Node Query</span>
+        <h1>Network</h1>
+        <p class="lead">
+          Look up any block, payment, or address through a node you choose. This page makes zero requests on its own&mdash;it talks only to the node address you enter.
+        </p>
+      </div>
+    </section>
+
+    <div class="wrap page-body">
+      <noscript>
+        <div class="noscript-box" role="alert">
+          This page asks a node for live data, so it needs JavaScript. Without JavaScript, you can still read every other page on this site or inspect the chain directly with <code class="inline">bhram --help</code> on your own machine.
+        </div>
+      </noscript>
+
+      <section class="explorer-panel" aria-labelledby="connect-heading">
+        <h2 id="connect-heading" style="font-size: var(--text-xl);">Choose a node</h2>
+        <p style="margin-top: 0.45rem; font-size: var(--text-sm); color: var(--soft); max-width: 64ch;">
+          By default, this points to your own computer&rsquo;s local node (<code class="inline">127.0.0.1:8645</code>). When you connect to someone else&rsquo;s node, that node sees your IP address and which addresses you ask about. If you run your own node, only you see this.
+        </p>
+
+        <form id="node-connect-form" class="explorer-form" style="margin-top: 1.4rem;">
+          <div class="field-group">
+            <label for="node-endpoint">Node RPC address</label>
+            <input
+              id="node-endpoint"
+              name="endpoint"
+              type="text"
+              class="field-input"
+              value="http://127.0.0.1:8645"
+              autocomplete="off"
+              spellcheck="false"
+            >
+          </div>
+          <button class="btn btn-primary" type="submit">Connect to node</button>
+        </form>
+
+        <div id="node-status" class="status-banner" role="status" aria-live="polite">
+          Test network is not open yet. No automatic connection has been made. Enter a running node address and click <strong>Connect to node</strong> to query live data.
+        </div>
+
+        <div class="metrics-grid" aria-label="Network summary">
+          <div class="metric-box">
+            <div class="metric-label">Status</div>
+            <div id="metric-state" class="metric-value">Not open</div>
+            <div class="metric-sub">Test network pending launch</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Validators</div>
+            <div id="metric-validators" class="metric-value">&mdash;</div>
+            <div class="metric-sub">1&ndash;100 active (&gt;2/3 quorum)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Latest height</div>
+            <div id="metric-height" class="metric-value">&mdash;</div>
+            <div class="metric-sub">Final without waiting for a block</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Supply checked</div>
+            <div id="metric-supply" class="metric-value">0</div>
+            <div class="metric-sub">Hard cap: 369,000,000 BHRAM</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="explorer-panel" style="margin-top: var(--space-6);" aria-labelledby="lookup-heading">
+        <h2 id="lookup-heading" style="font-size: var(--text-xl);">Look up a block, payment, or address</h2>
+        <form id="lookup-form" class="explorer-form" style="margin-top: 1.25rem;">
+          <div class="field-group">
+            <label for="lookup-query">Block height, payment hash, or address</label>
+            <input
+              id="lookup-query"
+              name="query"
+              type="text"
+              class="field-input"
+              placeholder="e.g. 0 or payment hash"
+              autocomplete="off"
+              spellcheck="false"
+            >
+          </div>
+          <button class="btn" type="submit">Look up</button>
+        </form>
+        <pre id="lookup-output" style="margin-top: 1.25rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line); background: var(--void); font-family: var(--font-mono); font-size: 0.82rem; color: var(--soft); overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere;">Connect to a node above to inspect blocks, payments, or public addresses.</pre>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <p class="footer-notice">
+        <strong>Test network, not open yet.</strong> Coins will have no value. No outside review yet.
+        There is no BHRAM token on any other chain and nothing to buy.
+      </p>
+      <ul class="footer-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../how/index.html">How it works</a></li>
+        <li><a href="../get/index.html">Get BHRAM</a></li>
+        <li><a href="../network/index.html" aria-current="page">Network</a></li>
+        <li><a href="../limits/index.html">Limits</a></li>
+        <li><a href="../terms/index.html">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/network.js" defer></script>
+</body>
+</html>
