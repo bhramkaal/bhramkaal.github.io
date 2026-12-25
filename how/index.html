@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BHRAM</title>
+  <meta name="description" content="Chronofold, notes, validator finality without waiting for a block, Ed25519 + ML-DSA-87, offline cash, and shielded payments.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/story.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="BHRAM home">
+        <img src="../assets/mark.svg" alt="" width="30" height="30">
+        <span>BHRAM</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-desktop">
+          <li><a href="../how/index.html" aria-current="page">How it works</a></li>
+          <li><a href="../get/index.html">Get BHRAM</a></li>
+          <li><a href="../network/index.html">Network</a></li>
+          <li><a href="../limits/index.html">Limits</a></li>
+          <li><a href="../terms/index.html">Terms</a></li>
+        </ul>
+        <details class="nav-mobile">
+          <summary aria-label="Toggle navigation menu">Menu</summary>
+          <ul class="nav-mobile-panel">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../how/index.html" aria-current="page">How it works</a></li>
+            <li><a href="../get/index.html">Get BHRAM</a></li>
+            <li><a href="../network/index.html">Network</a></li>
+            <li><a href="../limits/index.html">Limits</a></li>
+            <li><a href="../terms/index.html">Terms</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">Protocol &amp; Architecture</span>
+        <h1>How BHRAM works</h1>
+        <p class="lead">
+          One program, run by anyone who wants to. All copies talk to each other and all of them keep the same record.
+        </p>
+        <ul class="toc-bar" aria-label="Sections on this page">
+          <li><a href="#chronofold">Chronofold</a></li>
+          <li><a href="#notes">Notes &amp; 24 words</a></li>
+          <li><a href="#finality">Votes &amp; finality</a></li>
+          <li><a href="#supply">Supply &amp; fees</a></li>
+          <li><a href="#signatures">Two signatures</a></li>
+          <li><a href="#conditions">Conditions &amp; contracts</a></li>
+          <li><a href="#offline-shielded">Offline &amp; Shielded</a></li>
+          <li><a href="#building">Being built now</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap page-body">
+      <section id="chronofold" class="chapter">
+        <div class="chapter-grid">
+          <div class="chapter-label">
+            <span class="chapter-num">01 &middot; Foundation</span>
+            <h2>Chronofold and BHRAM</h2>
+            <p>Money that follows the rules a solid thing follows.</p>
+          </div>
+          <div class="prose">
+            <p>
+              <strong>Chronofold</strong> is the technology. <strong>BHRAM</strong> is the coin that runs on it. The letters stand for <strong>Bearer Hash-proven Recursive Autonomous Matter</strong>.
+            </p>
+            <p>
+              The idea is that electronic cash should follow the same rules as physical matter: nothing comes from nothing, one thing is not in two places, and time goes one way. Each note is meant to carry the proof of its own past, folded small, so that checking a note does not mean reading everything that came before.
+            </p>
+            <p class="story-note">
+              <strong>Current status:</strong> The three rules work today. The folding does not yet: in this version, every node still keeps and checks the whole history.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="notes" class="chapter">
+        <div class="chapter-grid">
+          <div class="chapter-label">
+            <span class="chapter-num">02 &middot; Self-Custody</span>
+            <h2>Your coins are notes</h2>
+            <p>Like notes in a purse, controlled only by your 24 words.</p>
+          </div>
+          <div class="prose">
+            <p>
+              A balance in BHRAM is a set of notes, like the notes in a purse. Each note has a value and names the keys that may spend it. When you pay, your wallet hands in one or more notes and the network writes new ones: one for the other person, and one with your change.
+            </p>
+            <p>
+              A note can be spent once. Every node remembers which notes are gone, so a copy is worthless.
+            </p>
+            <p>
+              Your keys come from <strong>24 words</strong> generated on your own device (confirmed with a 3-word check during setup). Whoever has the 24 words has the coins, and nobody can give them back to you if they are lost.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="finality" class="chapter">
+        <div class="chapter-grid">
+          <div class="chapter-label">
+            <span class="chapter-num">03 &middot; Consensus</span>
+            <h2>Votes, finality, and bonds</h2>
+            <p>Final without waiting for a block. Cheating costs the bond.</p>
+          </div>
+          <div class="prose">
+            <p>
+              A group of validators votes on payments, and more than two thirds of the validator votes must sign. With seven equal validators, that is five. <strong>A payment is final without waiting for a block</strong>&mdash;there is no waiting for extra confirmations, and nobody can reverse a final payment, not even the validators who signed it.
+            </p>
+            <p>
+              If too few validators can be reached, the network halts instead of guessing, and continues when enough validators are back. There can be <strong>1 to 100 validators</strong>. Anyone can become one by locking a bond; the validator set changes only at fixed points called epochs.
+            </p>
+            <p>
+              <strong>Cheating costs the bond:</strong> A validator that signs two conflicting records for the same place leaves cryptographic proof behind. Any node can submit that proof, and the validator loses its bond. Ordinary balances are never touched&mdash;there is no way to take coins from someone who is not a validator.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="supply" class="chapter">
+        <div class="chapter-grid">
+          <div class="chapter-label">
+            <span class="chapter-num">04 &middot; Issuance &amp; Fees</span>
+            <h2>Where new coins come from</h2>
+            <p>Fixed cap, decaying issuance, zero founder allocation.</p>
+          </div>
+          <div class="prose">
+            <p>
+              The hard limit is <strong>369,000,000 coins</strong>. Every node adds up the whole supply again with each block and refuses any block that does not add up. No coins were set aside for a founder, and no key can mint coins, freeze a wallet, or pause the network.
+            </p>
+            <p>
+              Each year, <strong>3.69% of the coins that do not exist yet</strong> may be created. As the remaining uncreated supply shrinks, so does the annual flow, so it never passes the limit.
+            </p>
+            <p>
+              Of each epoch&rsquo;s newly created coins, <strong>80%</strong> goes to validators for the votes they signed, and <strong>20%</strong> goes to people who stake and whose node answers a small test about the stored history once per epoch. While there are fewer than seven validators, only one seventh per validator is paid out (for example, three validators earn three sevenths; the rest is not created), keeping a small early group from earning everything.
+            </p>
+            <p>
+              <strong>Fees:</strong> Half (50%) of every payment fee is destroyed. 40% goes to the validators that approve payments, and 10% goes to an insurance pool.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="signatures" class="chapter">
+        <div class="chapter-grid">
+          <div class="chapter-label">
+            <span class="chapter-num">05 &middot; Cryptography</span>
+            <h2>Two signatures on every payment</h2>
+            <p>Ed25519 paired with ML-DSA-87.</p>
+          </div>
+          <div class="prose">
+            <p>
+              Every payment is signed twice: with <strong>Ed25519</strong> and with <strong>ML-DSA-87</strong>, a post-quantum signature scheme built to withstand future quantum computers. <strong>Both signatures must be valid</strong> for a payment to count.
+            </p>
+            <p>
+              ML-DSA-87 is newer mathematics, which is why Ed25519 is required alongside it. See <a href="../limits/index.html#quantum-limit">Limits</a> for the honest caveats.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="conditions" class="chapter">
+        <div class="chapter-grid">
+          <div class="chapter-label">
+            <span class="chapter-num">06 &middot; Programmable Cash</span>
+            <h2>Notes with a condition &amp; contracts</h2>
+            <p>Rules enforced by the network, not by a person.</p>
+          </div>
+          <div class="prose">
+            <p>
+              A note can carry one of four simple rules checked directly by every node, or a contract written in BHRAM&rsquo;s own language&mdash;such as an escrow where the buyer deposits funds and they release to the seller only when goods are received. Once active, nobody can break the rule at will.
+            </p>
+            <div class="rule-cards">
+              <article class="rule-card">
+                <h3>Not before a date</h3>
+                <p>The note can be spent only after the time you set.</p>
+              </article>
+              <article class="rule-card">
+                <h3>With a secret</h3>
+                <p>The receiver needs a secret to take it. If the time runs out, it returns to you.</p>
+              </article>
+              <article class="rule-card">
+                <h3>Several keys</h3>
+                <p>For example, two of three people must sign before the note can move.</p>
+              </article>
+              <article class="rule-card">
+                <h3>Allowance &amp; agent budgets</h3>
+                <p>Up to a set amount per hour or day. The network refuses anything over the cap, whatever a software program or AI agent does.</p>
+              </article>
+              <article class="rule-card">
+                <h3>24-hour Savings Vault</h3>
+                <p>Withdrawals wait 24 hours, giving you time to sweep coins to a backup wallet if an unauthorized attempt starts.</p>
+              </article>
+              <article class="rule-card">
+                <h3>7-day Key Recovery</h3>
+                <p>A pre-set recovery key can claim a lost wallet after seven days, while a red alarm lets you cancel unauthorized recovery attempts immediately.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="offline-shielded" class="chapter">
+        <div class="chapter-grid">
+          <div class="chapter-label">
+            <span class="chapter-num">07 &middot; Offline, Shielded &amp; Zones</span>
+            <h2>Without internet, veiled, or local</h2>
+            <p>Part of the software today, each with clear boundaries.</p>
+          </div>
+          <div class="prose">
+            <p>
+              <strong>Payments without internet:</strong> Now part of the software. Two people hand over a note directly, verifying the same number on both devices so no third party can step in between. The payer locks a bond first (3&times; the note with a security chip, 5&times; without) and forfeits it to compensate the harmed party if a copy turns up when the note reaches the network. Small amounts, short lifetimes; a note can change hands once this way and becomes final only after one side has been online and six hours have passed.
+            </p>
+            <p>
+              <strong>Islands:</strong> For a fair, market, or village without internet, seven local devices act as keepers on site; five of the seven confirm a payment on the spot.
+            </p>
+            <p>
+              <strong>Shielded payments:</strong> Now part of the software. Coins move into a shared shielded pool; payments inside carry a STARK proof that they are valid without showing who paid whom or how much. Moving coins into and out of the pool stays public, so everyone can check that the pool never holds more than was put in.
+            </p>
+            <p>
+              <strong>Zones:</strong> Smaller networks tied to the main network and protected by its stake. A zone can never create more coins than it has locked on the main network.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="building" class="chapter">
+        <div class="chapter-grid">
+          <div class="chapter-label">
+            <span class="chapter-num">08 &middot; Roadmap</span>
+            <h2>Still being built</h2>
+            <p>Decided parts of the design that do not work yet.</p>
+          </div>
+          <div class="prose">
+            <div class="ledger-list">
+              <article class="ledger-item">
+                <h3>Folded proofs</h3>
+                <p>Many proofs become one, and that one folds again with the next, so a node could check a note without keeping the whole history. Still being built; today every node keeps and verifies the full history.</p>
+              </article>
+              <article class="ledger-item">
+                <h3>More than 100 validators</h3>
+                <p>Up to 100 validators, all of them vote. Above that, a lottery weighted by stake will draw 100 every day, with more than two thirds of the drawn votes required to agree.</p>
+              </article>
+              <article class="ledger-item">
+                <h3>Hiding your internet address</h3>
+                <p>Passing payments through other nodes first, with optional Tor or Nym routing in the apps. A web page cannot do this.</p>
+              </article>
+              <article class="ledger-item">
+                <h3>Ready-made tools for software agents</h3>
+                <p>The network-enforced allowance rule works today; ready-made tools for software agents are still missing.</p>
+              </article>
+            </div>
+            <p style="margin-top: 0.75rem;">
+              <a class="btn" href="../limits/index.html">Read the full list of limits</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <p class="footer-notice">
+        <strong>Test network, not open yet.</strong> Coins will have no value. No outside review yet.
+        There is no BHRAM token on any other chain and nothing to buy.
+      </p>
+      <ul class="footer-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../how/index.html" aria-current="page">How it works</a></li>
+        <li><a href="../get/index.html">Get BHRAM</a></li>
+        <li><a href="../network/index.html">Network</a></li>
+        <li><a href="../limits/index.html">Limits</a></li>
+        <li><a href="../terms/index.html">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
